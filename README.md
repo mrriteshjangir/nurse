@@ -1,88 +1,33 @@
-# Prime Hospital CMS - Nurse Dashboard
+# Hospital dashboard demo — Nurse
 
-A Next.js frontend application for Prime Hospital's nurse dashboard with patient care, appointments, medical records, and attendance tracking.
+A personal portfolio demonstration of a nurse workflow using Next.js, React, TypeScript, Tailwind CSS and Recharts. Patient, appointment, room and billing data are mock examples persisted in browser localStorage.
 
-## Features
+## Run and verify
 
-- **No Authentication**
-  - Direct access to the nurse dashboard (no login / signup)
+Use Node.js 22 or later:
 
-- **Patients**
-  - View and register patients with Indian names and contact details
-  - Update basic details and emergency contacts
-  - View room/bed availability for admissions
-
-- **Appointments**
-  - View today's appointments and follow-up reminders
-  - Track cancelled and upcoming appointments
-
-- **Medical Records**
-  - View patient-wise reports and doctor's prescriptions
-  - Add notes for previous treatments (frontend only)
-
-- **Attendance & Shift Time**
-  - Simple day/night shift overview for nurses
-  - Monthly attendance snapshot (mock data)
-
-## Tech Stack
-
-- **Framework**: Next.js 16 with App Router
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **State Management**: React Context API
-- **Data Persistence**: Browser localStorage
-
-## Color Scheme
-
-- **Primary**: `#0297A7`
-- **Secondary**: `#5CC5C3`
-- **Tertiary**: `#017786`
-
-## Getting Started
-
-1. Install dependencies:
-```bash
-npm install
-```
-
-2. Run the development server:
-```bash
+```sh
+npm ci
 npm run dev
 ```
 
-3. Open [http://localhost:3000](http://localhost:3000) in your browser
+Open http://localhost:3000/dashboard. For a production check, run `npm run lint`, `npm run build`, then `npm start`. Run `npm audit` to check the installed lockfile against current advisories.
 
-4. Register a new user or login with existing credentials
+Browser regression coverage is available with:
 
-## Project Structure
-
-```
-nurse/
-├── app/
-│   ├── dashboard/
-│   │   ├── patients/        # Patient management
-│   │   ├── appointments/    # Appointment management
-│   │   ├── medical-records/ # Medical records view
-│   │   └── attendance/      # Attendance & shift time
-│   └── layout.tsx         # Root layout
-├── components/            # Reusable components
-├── lib/
-│   ├── context/           # App context for state management
-│   ├── mockData.ts        # Initial seed data with Indian names
-│   └── localStorage.ts    # localStorage helpers
-└── public/                # Static assets
+```sh
+npx playwright install chromium
+node scripts/browser-smoke.mjs
 ```
 
-## Data
+Build first. The smoke check starts the production server and verifies dashboard hydration, patient registration, persistence after reload, and search.
 
-The application comes pre-seeded with realistic Indian dummy data:
-- 28 sample patients with Indian names, mobile numbers, and addresses
-- Sample appointments (today's, upcoming, and cancelled)
-- Room/bed availability status
+## Demo scope
 
-All data is stored in browser localStorage and persists across sessions.
+This frontend has no backend authentication or authorization service. Any login or OTP screens are local demonstrations. Local browser records and demo credentials are visible to browser users; use synthetic data only. Real health records require server-side access control, protected storage and a separately reviewed backend.
 
-## Notes
+To reset the demonstration, clear this site's browser storage. Clearing storage removes local edits and restores the seed examples on the next visit.
 
-- This is a frontend-only application with no backend or database
-- All data operations work with localStorage
+## Maintenance
+
+Dependency versions are pinned in package.json and package-lock.json. CI validates lint, production build, browser behavior and the dependency audit. Chart series are deterministic mock data; they do not represent actual hospital performance.
